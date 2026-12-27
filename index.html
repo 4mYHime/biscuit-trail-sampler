@@ -265,38 +265,64 @@ function drawPup(p,x,y,size,t){
  const num=reduced.matches?0:Math.floor(t*(p==='run'?24:8)/1000)%24,fw=img.naturalWidth/6
  ctx.drawImage(img,(num%6)*fw,Math.floor(num/6)*fw,fw,fw,x-size/2,y-size*.475,size,size)
 }
+// Cache only the static garden and path. Sprites, biscuit and hints stay live.
+const gardenLayer=document.createElement('canvas')
+gardenLayer.width=cn.width
+gardenLayer.height=cn.height
+const gardenCtx=gardenLayer.getContext('2d')
+let gardenKey=''
 function paint(now){
  if(!n)return
  const t=reduced.matches?0:now,cell=496/n,h=cell/2,pad=cell*.042,w=h-pad,tip=here()
  ctx.setTransform(1.8,0,0,1.8,0,0);ctx.clearRect(0,0,600,600)
  ctx.lineCap=ctx.lineJoin='round'
- for(let i=0;i<4;i++){
-  ctx.save();ctx.translate(300,300);ctx.rotate(i*Math.PI/2);ctx.translate(-300,-300)
-  leaf(124,42,.68);leaf(339,38,.54);leaf(509,43,.8)
-  flower(55,49,12,i);flower(416,30,7,-i)
-  for(let j=0;j<7;j++)oval(153+j*23,30+(j%3)*3,1.9,2.7,'#74ae7e')
-  ctx.restore()
- }
- for(let v=0;v<n*n;v++){
-  const x=X(v),y=Y(v)
-  if(!solution.includes(v)){
-   leaf(x-w*.48,y-w*.43,.86)
-   oval(x+4,y+w*.32,w*.86,w*.42,'#72ac75')
-   for(const [i,j,r] of [[.32,.02,.53],[-.34,.11,.6],[0,-.23,.57]]){
-    oval(x+w*i,y+w*j,w*r,w*r,'#58996f',2.7,'#28644e')
-    oval(x+w*i,y+w*(j-.10),w*r*.95,w*r*.85,'#68b37f')
-   }
-   flower(x+w*.14,y-w*.47,w*.235,-v)
-   oval(x-w*.45,y+w*.02,w*.07,w*.095,'#c8df83')
-   oval(x-w*.28,y-w*.12,w*.08,w*.07,'#c8df83')
-   continue
+ const stateKey=level+'|'+path.join(',')
+ if(stateKey!==gardenKey){
+  for(let i=0;i<4;i++){
+   ctx.save();ctx.translate(300,300);ctx.rotate(i*Math.PI/2);ctx.translate(-300,-300)
+   leaf(124,42,.68);leaf(339,38,.54);leaf(509,43,.8)
+   flower(55,49,12,i);flower(416,30,7,-i)
+   for(let j=0;j<7;j++)oval(153+j*23,30+(j%3)*3,1.9,2.7,'#74ae7e')
+   ctx.restore()
   }
-  const touched=path.includes(v)
-  const bg=touched?'#ffdb81':v===end()?'#ffebc6':'#fff7e3'
-  box(x-w,y-w+4,w*2,w*2,w*.27,'#5a9675')
-  box(x-w,y-w,w*2,w*2,w*.27,bg,2.5,touched?'#855529':'#437958')
-  if(!touched&&v!==end())oval(x,y,cell*.039,cell*.039,'#e4cba1')
-  if(v===end()&&!win){
+  for(let v=0;v<n*n;v++){
+   const x=X(v),y=Y(v)
+   if(!solution.includes(v)){
+    leaf(x-w*.48,y-w*.43,.86)
+    oval(x+4,y+w*.32,w*.86,w*.42,'#72ac75')
+    for(const [i,j,r] of [[.32,.02,.53],[-.34,.11,.6],[0,-.23,.57]]){
+     oval(x+w*i,y+w*j,w*r,w*r,'#58996f',2.7,'#28644e')
+     oval(x+w*i,y+w*(j-.10),w*r*.95,w*r*.85,'#68b37f')
+    }
+    flower(x+w*.14,y-w*.47,w*.235,-v)
+    oval(x-w*.45,y+w*.02,w*.07,w*.095,'#c8df83')
+    oval(x-w*.28,y-w*.12,w*.08,w*.07,'#c8df83')
+    continue
+   }
+   const touched=path.includes(v)
+   const bg=touched?'#ffdb81':v===end()?'#ffebc6':'#fff7e3'
+   box(x-w,y-w+4,w*2,w*2,w*.27,'#5a9675')
+   box(x-w,y-w,w*2,w*2,w*.27,bg,2.5,touched?'#855529':'#437958')
+   if(!touched&&v!==end())oval(x,y,cell*.039,cell*.039,'#e4cba1')
+ 
+  }
+  if(path.length>1){
+   ctx.beginPath()
+   path.forEach((v,i)=>i?ctx.lineTo(X(v),Y(v)):ctx.moveTo(X(v),Y(v)))
+   ctx.strokeStyle='#c78531';ctx.lineWidth=cell*.14;ctx.stroke()
+   ctx.strokeStyle='#ffaf45';ctx.lineWidth=cell*.095;ctx.stroke()
+   for(let v of path.slice(0,-1))oval(X(v),Y(v),w*.15,w*.15,'#ffecae',2,'#bf772e')
+  }
+  gardenCtx.clearRect(0,0,cn.width,cn.height)
+  gardenCtx.drawImage(cn,0,0)
+  gardenKey=stateKey
+ }else{
+  ctx.setTransform(1,0,0,1,0,0)
+  ctx.drawImage(gardenLayer,0,0)
+  ctx.setTransform(1.8,0,0,1.8,0,0)
+ }
+ if(!win){
+   const x=X(end()),y=Y(end())
    const z=y+Math.sin(t/330)*3
    oval(x,y+w*.37,w*.45,w*.09,'#e9c691')
    biscuit(x,z,w*.5)
@@ -306,14 +332,6 @@ function paint(now){
     ctx.fill(new Path2D('M0-10 Q1-1 9 0 Q1 1 0 10 Q-1 1-9 0 Q-1-1 0-10'));ctx.restore()
    }
   }
- }
- if(path.length>1){
-  ctx.beginPath()
-  path.forEach((v,i)=>i?ctx.lineTo(X(v),Y(v)):ctx.moveTo(X(v),Y(v)))
-  ctx.strokeStyle='#c78531';ctx.lineWidth=cell*.14;ctx.stroke()
-  ctx.strokeStyle='#ffaf45';ctx.lineWidth=cell*.095;ctx.stroke()
-  for(let v of path.slice(0,-1))oval(X(v),Y(v),w*.15,w*.15,'#ffecae',2,'#bf772e')
- }
  if(hint!==-1){
   const q=w*(.71+Math.sin(t/140)*.047)
   box(X(hint)-q,Y(hint)-q,2*q,2*q,w*.2,'#ffc63622',5,'#db6f25')
@@ -335,8 +353,9 @@ function paint(now){
   drawPup('treat',300,249,333,t)
  }
 }
+reduced.addEventListener?.('change',()=>paint(performance.now()))
 let last=-1000
-function tick(t){if(!document.hidden&&(!reduced.matches||t-last>1200)&&(t-last>48||(tween&&t-startTime<170))){last=t;paint(t)}requestAnimationFrame(tick)}
+function tick(t){if(!document.hidden&&!reduced.matches&&t-last>=14.5){last=t;paint(t)}requestAnimationFrame(tick)}
 let first=get('level',0);start(Number.isInteger(first)&&first>=0&&first<total?first:0)
 requestAnimationFrame(tick)
 </script></body></html>
