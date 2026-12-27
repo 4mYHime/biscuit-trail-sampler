@@ -2,6 +2,8 @@
 
 [Play the four puzzles in a browser](https://4myhime.github.io/biscuit-trail-sampler/)
 
+[![Milky steps across a garden toward a bone-shaped biscuit](cover.png)](https://4myhime.github.io/biscuit-trail-sampler/)
+
 Milky needs to visit every cream tile once. The biscuit counts as a tile, and it must come last. A wrong turn can leave a patch of garden out of reach. Find the first turn you would change, then try Undo or Hint.
 
 Tap an adjacent tile, drag along the path, or use the arrow keys. Z undoes one step and R resets the board. Switch between English and Chinese at the top.
