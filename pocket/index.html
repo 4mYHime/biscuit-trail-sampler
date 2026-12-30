@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
-<title>Biscuit Trail Pocket · Four puzzles · 饼干小径</title>
-<meta name="description" content="Four free path puzzles for mouse, keyboard and touch. Guide Milky across every tile, then collect the biscuit. Made by Threadline with AI.">
+<title>Biscuit Trail Pocket · Garden & Lily Pond · 饼干小径</title>
+<meta name="description" content="Four garden trails and two bonus ponds. Collect the drop, grow a lily pad and leave the biscuit for last. Made by Threadline with AI.">
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -88,17 +88,106 @@ footer{font-size:12px;margin-top:6px;height:50px}
 #wrap{max-width:850px}nav{height:40px}main{display:grid;grid-template-columns:42% 51%;gap:7%;min-height:0;padding:5px 0}aside{display:flex}#garden{max-width:80vh}h1,html[lang=zh] h1{font-size:34px;line-height:1;margin-bottom:6px}h1 span{display:inline;margin-left:.2em}#rules{font-size:14px;line-height:1.3;margin-bottom:12px}.controls{gap:5px;margin-top:10px}.controls button{font-size:13px;padding:7px 0}.status{padding-bottom:5px;border:0}#choose{padding:4px 8px}#note{min-height:0;margin-top:10px;font-size:13px}footer{display:none}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+.places{display:flex;gap:4px;padding:4px;background:#fffcf1;border:2px solid var(--ink);border-radius:16px;width:fit-content;max-width:100%;margin-bottom:14px;box-shadow:0 2px 0 var(--ink)}
+.places button{display:flex;justify-content:center;align-items:center;gap:7px;border:none;border-radius:10px;padding:7px 15px;box-shadow:none;white-space:nowrap;font-size:15px;font-weight:800}
+.places [aria-pressed=true]{background:#166755;color:#fff}
+.pond .places [aria-pressed=true]{background:#1c6074}
+.pond #garden{background:#92daca}
+.pond #garden:before{border-color:#3d9293}
+.pond #choose{background:#9de4fb}
+.pond #hint{background:#d7f2ff}
+.pond{background-color:#fff9ec;background-image:radial-gradient(#d5ded0 1px,transparent 1.2px)}
+#rules{min-height:3.1em;margin-bottom:20px;max-width:365px;line-height:1.42}
+#pup{margin-left:auto;margin-right:12px;display:flex;align-items:center;gap:6px;padding:6px 12px;letter-spacing:0;background:#ffe59b}
+#pup[hidden]{display:none}
+#pup.maple{background:#ffbf9e}
+#pup svg{width:17px;height:17px}
+#pup:hover{background:#fff3ce}
+#levels:has(button:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+#levels:has(button:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}
+@media(min-width:791px) and (max-height:790px){
+nav{height:66px}main{padding:7px 0}
+h1,html[lang=zh] h1{font-size:clamp(58px,6.2vw,80px);margin-bottom:15px}
+#note{min-height:3.2em;margin-top:14px}
+footer{margin-top:8px;height:46px}
+}
+@media(max-width:790px){
+.places{align-self:flex-start;margin:4px 0 12px}
+.places button{padding:5px 14px;font-size:14px}
+#rules{margin-bottom:10px;min-height:2.9em;max-width:100%}
+#pup{padding:6px 9px;margin-right:9px}
+.brand{letter-spacing:.15em;gap:7px;font-size:11px}
+.brand svg{width:26px}
+main{padding-top:4px}
+#garden{max-width:min(495px,53svh)}
+}
+@media(max-width:370px){
+.brand{font-size:9px;letter-spacing:.09em;gap:3px}
+#pup{margin-right:6px;padding-inline:7px}
+nav button{padding-inline:10px}
+#walked{display:none}
+#rules{font-size:14px}
+.places button{padding-inline:11px}
+}
+@media(max-width:790px) and (max-height:720px){
+ nav{height:48px}
+ .controls{margin-top:15px}
+ #note{margin-top:12px;font-size:13px}
+ #garden{max-width:min(460px,48svh)}
+ #rules{min-height:0}
+}
+@media(max-height:530px) and (orientation:landscape){
+ nav{height:38px}
+ main{padding:7px 0}
+ .places{margin:0 0 8px}
+ .places button{padding:3px 9px;font-size:13px}
+ #garden{max-width:min(440px,79svh)}
+ #rules{min-height:0;margin-bottom:8px;font-size:13px}
+ .controls{margin-top:7px}
+ #note{min-height:30px;margin-top:9px;font-size:12px}
+ #walked{display:none}
+ #num{font-size:12px}
+ #count{font-size:14px}
+ h1,html[lang=zh] h1{font-size:28px;margin:0 0 9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #victory:not([hidden]){animation:arrive .34s ease-out}
+ @keyframes arrive{0%{opacity:0;transform:translateY(12px)}45%{opacity:0}100%{opacity:1;transform:translateY(0)}}
+}
+
+@media(max-height:635px) and (orientation:portrait){
+ #wrap{padding:0 13px}
+ nav{height:44px}
+ h1,html[lang=zh] h1{display:none}
+ main{padding-top:0}
+ .places{margin:3px 0 8px}
+ .places button{padding:3px 11px}
+ #rules{line-height:1.27;margin-bottom:6px;font-size:13px}
+ .status{padding-bottom:9px}
+ .controls{margin-top:12px}
+ .controls button{padding:8px 4px}
+ #note{font-size:12px;margin-top:10px}
+ #garden{max-width:min(47svh,calc(100svh - 300px))}
+ footer{margin:0}
+}
+
 </style>
 </head>
 <body>
 <div id="wrap">
 <nav>
 <div class="brand"><svg viewBox="0 0 54 43" fill="currentColor" aria-hidden="true"><ellipse cx="8" cy="17" rx="6" ry="8"/><ellipse cx="24" cy="8" rx="6.5" ry="8"/><ellipse cx="41" cy="14" rx="6" ry="8"/><path d="M9 34Q23 5 41 30Q51 46 30 41Q5 47 9 34"/></svg> THREADLINE · AI</div>
+<button id="pup" hidden><svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="3"/><circle cx="11" cy="4" r="3.3"/><circle cx="19" cy="5" r="3.3"/><circle cx="25" cy="12" r="3"/><path d="M14 9Q18 9 23 18Q25 25 17 23Q14 21 10 23Q2 24 5 18Q10 9 14 9Z"/></svg><span id="petName"></span></button>
 <button id="lang">中文</button>
 </nav>
 <main>
 <aside>
 <h1><b id="name1"></b><span><b id="name2"></b><svg viewBox="0 0 64 62" fill="#ffb542" stroke="#312a3b" stroke-width="4" stroke-linejoin="round"><path d="M26 4Q27 26 49 28Q27 32 24 56Q21 33 2 28Q23 24 26 4Z"/><path d="M53 1Q54 10 62 12Q54 14 53 23Q51 14 43 12Q51 10 53 1Z"/></svg></span></h1>
+<div class="places" role="group" aria-label="Garden · 睡莲池">
+<button id="gardenMode" aria-pressed="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="#92d68c"><path d="M12 22V12M12 16C6 17 2 14 2 7Q13 7 12 16M12 12Q11 3 22 2Q22 13 12 12"/></svg><span id="gardenTxt"></span></button>
+<button id="pondMode" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 1 Q4 10 4 14a8 8 0 1 0 16 0Q20 10 12 1Z" fill="#80dafa"/><path d="M8 14q0 3 3 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span id="pondTxt"></span></button>
+</div>
+
 <p id="rules"></p>
 <div class="status">
 <button id="choose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span id="num"></span></button>
@@ -118,12 +207,12 @@ footer{font-size:12px;margin-top:6px;height:50px}
 </div>
 <dialog id="modal"><div class="dlghead"><span id="select"></span><button id="close" aria-label="Close">×</button></div>
 <div id="levels"></div><p id="progress"></p></dialog>
-<script>const maps=[[3,[0,1,2,5,4,3,6]],[4,[15,11,7,3,2,1,0,4,8,12,13]],[5,[14,9,4,3,2,1,6,11,16,17,18,19,24,23,22,21,20,15]],[6,[12,18,24,25,26,27,28,34,35,29,23,22,16,17,11,10,4,3,2,1,7,13,14,20,19]]]
+<script>const classic=[[3,[0,1,2,5,4,3,6]],[4,[15,11,7,3,2,1,0,4,8,12,13]],[5,[14,9,4,3,2,1,6,11,16,17,18,19,24,23,22,21,20,15]],[6,[12,18,24,25,26,27,28,34,35,29,23,22,16,17,11,10,4,3,2,1,7,13,14,20,19]]]
 const $=id=>document.getElementById(id),cn=$('trail'),ctx=cn.getContext('2d')
-const total=maps.length,ink='#312a3b',jade='#156858',gold='#ffbe40'
+const ink='#312a3b',jade='#156858',gold='#ffbe40'
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 let lang=navigator.language.startsWith('zh')?'zh':'en'
-let prefix='threadline.sampler26.pocket.'+total+'.'
+let prefix='threadline.sampler26.pocket.'+classic.length+'.'
 function save(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch{}}
 function get(k,d){try{return JSON.parse(localStorage.getItem(prefix+k))??d}catch{return d}}
 lang=get('lang',lang)==='zh'?'zh':'en'
@@ -131,8 +220,65 @@ const lex={
  en:{name1:'Biscuit',name2:'Trail',lang:'中文',rules:'Take Milky across every cream tile once. Save the biscuit for the last step.',u:'Undo',h:'Hint',r:'Reset',select:'Pick a trail',keys:'Arrow keys to walk. Z to undo, R to reset.',walked:'TILES',msg:'Good pup!',go:'Next trail',done:'All clear!',again:'Pick a trail',title:'Trail ',start:'Tap a neighboring tile or drag from the pup. No diagonal steps.',hint:'Follow the golden ring for the next step.',early:'A little early! Visit the other tiles first.',bad:'Take one step at a time, up, down or sideways.',stuck:'No way out. Tap Undo or slide back along your trail.',wrong:'That turn won’t reach every tile. Back up to the ring.',won:'Biscuit found! Reset to try this trail again.',progress:' trails complete',close:'Close',board:'Puzzle board. Use arrow keys to walk.',all:'Milky found every biscuit!',mini:'Sampler',row:'Row',col:'column',undo:'Go back one step.',sample:'Four sample trails. The full game has 30.'},
  zh:{name1:'饼干',name2:'小径',lang:'English',rules:'带小白狗走遍所有奶油色方格，每格只走一次，最后一格吃饼干。',u:'退一步',h:'提示',r:'重来',select:'选关',keys:'方向键移动，Z 撤销，R 重新开始。',walked:'格',msg:'拿到饼干啦！',go:'下一关',done:'全部通过！',again:'选关',title:'第 ',start:'轻点旁边的格子，或从小狗开始拖动。只能横走或竖走。',hint:'金色圆圈标出了下一步。',early:'先走完别的格子，最后再来吃饼干。',bad:'每次只能上下左右移动一格。',stuck:'走不通了。点退一步，或沿着原路往回拖。',wrong:'这条路走不完所有格子，先原路退回金色圆圈。',won:'拿到饼干了！点重来可以再玩一遍。',progress:' 关已完成',close:'关闭',board:'路线棋盘，按方向键移动。',all:'小白狗找到了所有饼干！',mini:'试玩',row:'行',col:'列',undo:'退一步',sample:'试玩包含四关，完整版共三十关。'}
 }
-let passed=new Set((Array.isArray(get('done',[]))?get('done',[]):[]).filter(x=>Number.isInteger(x)&&x>=0&&x<total))
+// Separate progress for garden and pond. The original garden keys stay intact.
+let mode='garden',drop=-1,lily=-1,openedAt=-1e5,bumpAt=-1e5,unlockedNow=false
+const ponds=[[3,[0,1,2,5,4,3,6,7,8],2,3],[4,[0,4,8,12,13,14,15,11,10,6,5,1,2,3],12,1]]
+let maps=classic,total=maps.length
+
+let passes,passed,skin,remembered
 let level=0,n,solution,path,win=false,hint=-1,notice='start',pointer=null,startTime=0,tween=null
+const pickSet=(key,size)=>{
+ const saved=get(key,[])
+ return new Set((Array.isArray(saved)?saved:[]).filter(v=>Number.isInteger(v)&&v>=0&&v<size))
+}
+passes={garden:pickSet('done',classic.length),pond:pickSet('pond.done',ponds.length)}
+const unlocked=()=>passes.pond.size>0
+skin=unlocked()&&get('maple',false)?1:0
+const both={
+ en:{garden:'Garden',pond:'Lily pond',dive:'Collect the drop to grow a lily pad. Cross every tile once. Biscuit last!',pondStart:'The pond is too deep. Find the blue drop to grow a stepping stone.',locked:'Splash! Get the blue drop before stepping on the pond.',bloom:'The lily pad is open. You can hop across now!',newPup:'Maple joined you! Tap the pup button above to switch pups.',water:'Pond ',milky:'Milky',maple:'Maple',swap:'Switch pups',pondSample:'2 bonus ponds · 6 in the full game',pondSelect:'Pick a pond',pondDone:' ponds complete',gardenSample:'4 garden trails · 30 in the full game',steps:'Step back to the last glowing tile.'},
+ zh:{garden:'小花园',pond:'睡莲池',dive:'先拿水滴，让睡莲展开。每格走一次，最后吃饼干！',pondStart:'池水太深，找到蓝色水滴才能长出落脚的荷叶。',locked:'扑通！先捡到蓝色水滴再过池塘。',bloom:'睡莲开了，现在可以跳到荷叶上啦！',newPup:'解锁了小枫！点上方的小狗按钮可以换伙伴。',water:'池塘 ',milky:'小奶糖',maple:'小枫',swap:'切换小狗',pondSample:'试玩含 2 个池塘，完整版共 6 个。',pondSelect:'选择池塘',pondDone:' 个池塘已通过',gardenSample:'试玩含 4 条花园小径，完整版共 30 条。'}
+}
+Object.assign(lex.en,both.en)
+Object.assign(lex.zh,both.zh)
+lex.en.rules='Visit each cream tile once. Save the biscuit for the very last step.'
+lex.zh.rules='带小狗走遍所有奶油色方格，每格只走一次，最后一格吃饼干。'
+const opened=()=>mode==='pond'&&path.includes(drop)
+function swapWorld(next,firstLoad=false){
+ if(!firstLoad&&mode===next)return
+ if(!firstLoad){
+  remembered[mode]={level,path:path.slice(),win,hint,notice}
+  save('world',next)
+ }
+ mode=next
+ maps=mode==='pond'?ponds:classic
+ total=maps.length;passed=passes[mode]
+ document.body.classList.toggle('pond',mode==='pond')
+ const prior=remembered[mode],saved=get(mode==='pond'?'pond.level':'level',0)
+ start(prior?prior.level:(Number.isInteger(saved)&&saved>=0&&saved<total?saved:0))
+ if(prior){
+  path=prior.path;win=prior.win;hint=prior.hint;status(prior.notice);paint(performance.now())
+ }
+}
+$('gardenMode').onclick=()=>swapWorld('garden')
+$('pondMode').onclick=()=>swapWorld('pond')
+$('pup').onclick=()=>{
+ if(!unlocked())return
+ skin=1-skin;save('maple',!!skin);unlockedNow=false
+ if(notice==='newPup')notice='won'
+ words();paint(performance.now())
+}
+function petLabel(){
+ $('pup').hidden=!unlocked()
+ $('petName').textContent=tr(skin?'maple':'milky')
+ $('pup').setAttribute('aria-label',tr('swap')+' · '+tr(skin?'maple':'milky'))
+ $('pup').classList.toggle('maple',!!skin)
+}
+function splash(){
+ bumpAt=performance.now()
+ status('locked')
+ paint(bumpAt)
+}
+
 const tr=k=>lex[lang][k]
 const end=()=>solution[solution.length-1],here=()=>path[path.length-1]
 const dx=v=>v%n,dy=v=>Math.floor(v/n),distance=(a,b)=>Math.abs(dx(a)-dx(b))+Math.abs(dy(a)-dy(b))
@@ -146,20 +292,27 @@ function status(k){
  $('victory').hidden=!win
  $('msg').textContent=tr(passed.size===total?'done':'msg')
  $('go').textContent=tr(passed.size===total?'again':'go')
- $('record').textContent=total===4?tr('sample'):passed.size+' / '+total+tr('progress')
- $('progress').textContent=passed.size+' / '+total+tr('progress')
+ $('record').textContent=classic.length===4?tr(mode==='pond'?'pondSample':'gardenSample'):passed.size+' / '+total+tr(mode==='pond'?'pondDone':'progress')
+ petLabel()
+ $('progress').textContent=passed.size+' / '+total+tr(mode==='pond'?'pondDone':'progress')
  cn.setAttribute('aria-label',tr('board')+' '+tr('row')+' '+(dy(here())+1)+', '+tr('col')+' '+(dx(here())+1))
 }
 function words(){
  document.documentElement.lang=lang
  for(let id of ['name1','name2','lang','rules','u','r','h','walked','keys','select'])$(id).textContent=tr(id)
- $('num').textContent=tr('title')+String(level+1).padStart(2,'0')+(lang==='zh'?' 关':'')+' / '+total
+ $('gardenTxt').textContent=tr('garden')
+ $('pondTxt').textContent=tr('pond')
+ $('pondMode').setAttribute('aria-pressed',String(mode==='pond'))
+ $('gardenMode').setAttribute('aria-pressed',String(mode==='garden'))
+ if(mode==='pond'){$('rules').textContent=tr('dive');$('select').textContent=tr('pondSelect')}
+ $('num').textContent=tr(mode==='pond'?'water':'title')+String(level+1).padStart(2,'0')+(lang==='zh'?' 关':'')+' / '+total
  $('close').setAttribute('aria-label',tr('close'))
  status(notice)
 }
 function start(k){
- level=k;[n,solution]=maps[k];path=[solution[0]]
- save('level',k);win=false;tween=null;pointer=null;hint=-1;notice='start';words()
+ level=k;[n,solution,drop=-1,lily=-1]=maps[k];path=[solution[0]]
+ openedAt=bumpAt=-1e5;startTime=-1e5;unlockedNow=false
+ save(mode==='pond'?'pond.level':'level',k);win=false;tween=null;pointer=null;hint=-1;notice=mode==='pond'?'pondStart':'start';words()
  paint(performance.now())
 }
 function pick(){
@@ -176,17 +329,22 @@ function move(v,drag=false){
  if(win||v===here()||v<0||v>=n*n)return
  const a=here()
  if(distance(a,v)!==1||!solution.includes(v)){if(!drag)status('bad');return}
+ if(v===lily&&!opened()){if(notice!=='locked'||!drag)splash();return}
+ const before=opened()
  if(v===end()&&path.length!==solution.length-1){status('early');return}
  if(path[path.length-2]===v)path.pop()
  else if(path.includes(v)){if(!drag)status('bad');return}
  else path.push(v)
  hint=-1;startTime=performance.now();tween=[a,v]
+ if(!before&&opened())openedAt=startTime
+ if(!opened())openedAt=-1e5
  win=v===end()&&path.length===solution.length
  if(win){
-  passed.add(level);save('done',[...passed]);pointer=null;status('won')
+  unlockedNow=mode==='pond'&&!unlocked()
+  passed.add(level);save(mode==='pond'?'pond.done':'done',[...passed]);pointer=null;status(unlockedNow?'newPup':'won')
  }else{
- const possible=solution.some(k=>distance(k,v)===1&&!path.includes(k)&&(k!==end()||path.length===solution.length-1))
- status(possible?'start':'stuck')
+ const possible=solution.some(k=>distance(k,v)===1&&(k!==lily||opened())&&!path.includes(k)&&(k!==end()||path.length===solution.length-1))
+ status(!possible?'stuck':!before&&opened()?'bloom':mode==='pond'&&!opened()?'pondStart':'start')
  }
  paint(startTime)
 }
@@ -257,7 +415,7 @@ function biscuit(x,y,r){
 // Milky, four poses in a shared local coordinate system.
 function drawPup(p,x,y,size,t){
  const chewing=p==='treat',dash=p==='run',wave=p==='wave',tilt=Math.sin(t/360),gait=Math.sin(t/44)
- const snow='#fffdf6',oat='#f3dbb1',peach='#ff9379'
+ const snow=skin?'#ffdfab':'#fffdf6',oat=skin?'#cc774b':'#f3dbb1',peach='#ff9379'
  const shape=(path,fill,stroke=3.2,c=ink)=>{
   const v=new Path2D(path);if(fill){ctx.fillStyle=fill;ctx.fill(v)}
   if(stroke){ctx.strokeStyle=c;ctx.lineWidth=stroke;ctx.stroke(v)}
@@ -275,20 +433,25 @@ function drawPup(p,x,y,size,t){
    oval(0,0,10,7,snow,3)
    shape('M-2 2l-1 4M3 2l1 4',null,1.5,'#aa835e')
   })
-  shape('M-18 4L-2 21Q0 23 3 20L20 4Z','#13917e',2.8)
+  shape('M-18 4L-2 21Q0 23 3 20L20 4Z',skin?'#d45554':'#13917e',2.8)
   oval(0,15,3,3,gold,1.4)
  })
  turn(0,-12+h+1.2*tilt,chewing?.045*tilt:dash?-.1:-.085+.056*tilt,()=>{
   for(let s of [-1,1]){
    ctx.save();ctx.scale(s,1)
    turn(24,-13,dash?gait*.32:.05*tilt,()=>{
-    shape('M-10-7 Q6-24 17-4 C35 20 11 35 5 21Z','#d88852')
-    shape('M11 1Q18 11 13 16',null,3,'#febc76')
+    if(skin)shape('M-10-7 Q6 -43 14-19 Q28 3 11 19L3 15Z','#a65036')
+    else shape('M-10-7 Q6-24 17-4 C35 20 11 35 5 21Z','#d88852')
+    if(skin)shape('M4-9Q10 -22 12-6L9 4Z','#f1a68b',0);else shape('M11 1Q18 11 13 16',null,3,'#febc76')
    })
    ctx.restore()
   }
   shape('M-34 2 C-33-15-28-27-11-29 Q-14-35-6-34 Q0-34 5-30 Q12-35 14-28 Q30-24 33-3 C43 19 23 25 2 25 Q-40 27-34 2Z',snow)
   for(let s of [-1,1]){
+   if(skin){
+    oval(14*s,-9,5,2.7,'#b86a3f')
+    oval(6*s,11,10,9,'#fff7dc')
+   }
    oval(22*s,9,5,3.1,'#ffb4a1')
    if((t+1400)%3300>3145||chewing){
     turn(14*s,0,0,()=>shape('M-5 1Q0-6 5 1',null,3.3))
@@ -319,6 +482,107 @@ function drawPup(p,x,y,size,t){
  ctx.restore()
 }
 
+// Paint at a tile-relative scale to keep the silhouettes legible on the smallest board.
+function shapeAt(d,c,l=2.5,b=ink){
+ const s=new Path2D(d);if(c){ctx.fillStyle=c;ctx.fill(s)}
+ if(l){ctx.lineWidth=l;ctx.strokeStyle=b;ctx.stroke(s)}
+}
+function dew(v,t,w){
+ ctx.save();ctx.translate(X(v),Y(v));ctx.scale(w/50,w/50)
+ oval(0,30,17,3.5,'#e5c797')
+ ctx.translate(0,-4+Math.sin(t/255)*2.4)
+ shapeAt('M0 -33 C-9 -17 -23 -7 -23 6 A23 23 0 0 0 23 6 C23 -6 10 -18 0 -33Z','#48c8ff',3.1)
+ shapeAt('M-18 14Q-2 28 17 8Q9 32-10 22Z','#0b95de',0)
+ shapeAt('M-14 -1 Q-13 -5 -8 -10',null,5,'#f6fbff')
+ for(let j of [-1,1]){
+  oval(j*8,5,2.4,3.5,ink);oval(j*13,10,3.5,1.8,'#ffb9ac')
+  ctx.save();ctx.translate(32*j,-12+j*8);ctx.scale(.85+.15*Math.cos(t/230),1)
+  shapeAt('M0-8 Q0-1 6 0 Q0 1 0 8 Q0 1-6 0 Q0-1 0-8','#ffe799',1.3,'#ad6a2c')
+  ctx.restore()
+ }
+ shapeAt('M-3 10Q0 14 3 10',null,2.1)
+ ctx.restore()
+}
+function pondTile(v,t,w,live){
+ ctx.save();ctx.translate(X(v),Y(v));ctx.scale(w/50,w/50)
+ box(-50,-46,100,100,14,'#397e85')
+ box(-50,-50,100,100,14,'#60c9e9',2.6,'#244a68')
+ box(-48,-48,96,88,13,'#4bb1dc')
+ box(-48,-42,96,85,10,'#80e0eb')
+ for(const [x,y,r] of [[-24,-24,13],[26,-32,8],[-35,16,4],[20,28,16],[8,-12,4]]){
+   const d=2*Math.cos(t/331+y);oval(x+d,y,r,2.1,'#d8feff')
+ }
+ const u=reduced.matches?1:Math.max(0,Math.min(1,(t-openedAt)/420))
+ const bob=Math.cos(t/250)*1.35
+ ctx.translate(0,bob)
+ if(live){
+  const scale=.1+.9*(1-(1-u)**3)+.08*Math.sin(Math.PI*u)
+  ctx.save();ctx.scale(scale,scale)
+  oval(-1,6,37,31,'#198396')
+  shapeAt('M-1 -3L22 -25A37 31 0 1 0 34 -12Z','#77c868',2.6,'#185d55')
+  shapeAt('M-25 12L0 0L19 16M-5 -22L0 0L-13 22',null,2.1,'#48995a')
+  shapeAt('M-27-11Q-20-21-12-22',null,3.1,'#cbf69d')
+  ctx.restore()
+ }
+ ctx.save();ctx.translate(live?23*u:0,live?-17*u:0)
+ const sc=live?1-.28*u:1;ctx.scale(sc,sc)
+ if(!live)oval(0,19,20,5,'#327bab')
+ for(let j of [-1,1]){
+  ctx.save();ctx.scale(j,1)
+  shapeAt('M0 16Q17 17 25 7Q9 3 0 16Z','#7fcb6f',2,'#285c57')
+  ctx.restore()
+ }
+ const a=live?u:0
+ for(let k of [-2,2,-1,1,0]){
+  ctx.save();ctx.translate(0,13);ctx.rotate((a*.4+.20)*k)
+  shapeAt('M0 0Q-18-11 0-33Q18-11 0 0Z',k===0?'#ffc4d5':'#ff86a3',2,'#784258')
+  ctx.restore()
+ }
+ if(live)oval(0,9,8,5,'#ffe47b',1.6,'#854143')
+ ctx.restore()
+ if(!live){
+  ctx.save();ctx.translate(27,24)
+  shapeAt('M-6 0V-6Q-6-16 0-16Q6-16 6-6V0',null,4,'#24435c')
+  box(-11,-4,22,18,4,'#fff1a5',2.6,'#24435c')
+  oval(0,4,2.4,3,'#24435c')
+  ctx.restore()
+ }
+ ctx.restore()
+}
+function effects(t,w){
+ if(mode!=='pond')return
+ if(!path.includes(lily))pondTile(lily,t,w,opened())
+ if(!opened())dew(drop,t,w)
+ if(reduced.matches)return
+ const spark=(v,start,color)=>{
+  const a=(t-start)/540
+  if(a<0||a>=1)return
+  for(let j=0;j<8;j++){
+    const angle=j*tau/8+0.21
+    const r=(.5+.74*a)*w,x=X(v)+Math.cos(angle)*r
+    const y=Y(v)+Math.sin(angle)*r+w*a*(a-1)
+    oval(x,y,4*(1-a),6*(1-a),color,1.3,'#31657d')
+  }
+ }
+ if(opened())spark(lily,openedAt,'#fff18e')
+ else spark(lily,bumpAt,'#d2faff')
+}
+function confetti(t){
+  if(reduced.matches)return
+  const u=(t-startTime-126)/1450
+  if(u<0||u>=1)return
+  ctx.save();ctx.globalAlpha=Math.min(1,(1-u)*5)
+  for(let j=0;j<32;j++){
+   const d=j%2===0?-1:1,f=(j*19%31)/31
+   const x=300+d*(62+u*(115+155*f))
+   const y=315-u*(640+410*((j*7%13)/13))+900*u*u
+   ctx.save();ctx.translate(x,y);ctx.rotate(j+u*6*d)
+   box(-4,-8,8,16,3,['#ffbd51','#fff5c4','#ed8988','#68d7d3'][j%4],1.6)
+   ctx.restore()
+  }
+  ctx.restore()
+}
+
 const gardenLayer=document.createElement('canvas')
 gardenLayer.width=cn.width
 gardenLayer.height=cn.height
@@ -329,7 +593,7 @@ function paint(now){
  const t=reduced.matches?0:now,cell=496/n,h=cell/2,pad=cell*.042,w=h-pad,tip=here()
  ctx.setTransform(1.8,0,0,1.8,0,0);ctx.clearRect(0,0,600,600)
  ctx.lineCap=ctx.lineJoin='round'
- const stateKey=level+'|'+path.join(',')
+ const stateKey=mode+level+'|'+path.join(',')
  if(stateKey!==gardenKey){
   for(let i=0;i<4;i++){
    ctx.save();ctx.translate(300,300);ctx.rotate(i*Math.PI/2);ctx.translate(-300,-300)
@@ -341,6 +605,16 @@ function paint(now){
   for(let v=0;v<n*n;v++){
    const x=X(v),y=Y(v)
    if(!solution.includes(v)){
+    if(mode==='pond'){
+     ctx.save();ctx.translate(x,y);ctx.scale(w/50,w/50)
+     oval(0,4,39,35,'#4ca29d')
+     for(let [xx,yy,rr] of [[-14,7,24],[17,2,17],[0,-16,21]]){
+      oval(xx,yy,rr,rr*.84,'#4cac77',2.5,'#246a61')
+      oval(xx-2,yy-4,rr*.8,rr*.56,'#83cd78')
+     }
+     flower(6,-12,12,v);flower(-18,8,6,-v)
+     ctx.restore();continue
+    }
     leaf(x-w*.48,y-w*.43,.86)
     oval(x+4,y+w*.32,w*.86,w*.42,'#72ac75')
     for(const [i,j,r] of [[.32,.02,.53],[-.34,.11,.6],[0,-.23,.57]]){
@@ -374,7 +648,9 @@ function paint(now){
   ctx.drawImage(gardenLayer,0,0)
   ctx.setTransform(1.8,0,0,1.8,0,0)
  }
- if(!win){
+ effects(t,w)
+ const prog=tween&&!reduced.matches?Math.max(0,Math.min(1,(now-startTime)/(tween[1]===lily?225:145))):1
+ if(!win||prog<.7){
    const x=X(end()),y=Y(end())
    const z=y+Math.sin(t/330)*3
    oval(x,y+w*.37,w*.45,w*.09,'#e9c691')
@@ -389,12 +665,15 @@ function paint(now){
   const q=w*(.71+Math.sin(t/140)*.047)
   box(X(hint)-q,Y(hint)-q,2*q,2*q,w*.2,'#ffc63622',5,'#db6f25')
  }
- const prog=tween&&!reduced.matches?Math.min(1,(now-startTime)/114):1
+
  let x=X(tip),y=Y(tip)
  if(prog<1){x+=(X(tween[0])-x)*(1-prog);y+=(Y(tween[0])-y)*(1-prog)}
- if(!win){
-  oval(x,y+.338*cell,.25*cell,.044*cell,'#c88a3c')
-  drawPup(prog<1?'run':path.length===1?'wave':'sit',x,y-Math.sin(Math.PI*prog)*.115*cell,cell*1.04,t)
+ if(!win||prog<1){
+  const jump=Math.sin(Math.PI*prog)
+  const shiver=Math.max(0,1-(now-bumpAt)/400)
+  if(shiver&&!reduced.matches)x+=Math.cos((now-bumpAt)*.044)*cell*.038*shiver
+  oval(x,Y(tip)+(y-Y(tip))+.338*cell,(.25-.056*jump)*cell,.044*cell,tip===lily?'#398e83':'#c88a3c')
+  drawPup(prog<1?'run':path.length===1?'wave':'sit',x,y-jump*(tip===lily?.24:.116)*cell,cell*1.04,t)
  }else{
   ctx.fillStyle='#1a49326b';ctx.fillRect(0,0,600,600)
   oval(300,257,169,169,'#ffdf85',5,ink)
@@ -403,12 +682,14 @@ function paint(now){
    ctx.save();ctx.translate(300+r*Math.cos(i/19*tau),257+r*Math.sin(i/19*tau));ctx.rotate(i)
    box(-4,-8,9,18,4,['#fff9df','#ff9b90','#8fe1cf'][i%3],2,ink);ctx.restore()
   }
-  drawPup('treat',300,249,333,t)
+  drawPup('treat',300,249+5*Math.sin(t/240),333,t);confetti(t)
  }
 }
 reduced.addEventListener?.('change',()=>paint(performance.now()))
 let last=-1000
 function tick(t){if(!document.hidden&&!reduced.matches&&t-last>=14.5){last=t;paint(t)}requestAnimationFrame(tick)}
-let first=get('level',0);start(Number.isInteger(first)&&first>=0&&first<total?first:0)
+remembered={}
+const landing=location.hash.slice(1)
+swapWorld(landing==='pond'?'pond':landing==='garden'?'garden':get('world','garden')==='pond'?'pond':'garden',true)
 requestAnimationFrame(tick)
 </script></body></html>
